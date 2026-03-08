@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Mẹ Yêu - 8/3</title>
+    <style>
+        :root {
+            --primary-color: #ff758c;
+            --secondary-color: #ff7eb3;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            position: relative;
+            width: 320px;
+            height: 450px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            text-align: center;
+            padding: 20px;
+            cursor: pointer;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .heart-icon {
+            font-size: 60px;
+            color: #ff4d6d;
+            margin-top: 20px;
+            animation: beat 1s infinite alternate;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.1); }
+        }
+
+        h2 {
+            color: #d63384;
+            font-size: 1.8rem;
+            margin: 20px 0;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.6;
+            padding: 0 10px;
+        }
+
+        .reveal-btn {
+            margin-top: 30px;
+            padding: 12px 25px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4);
+        }
+
+        /* Hiệu ứng pháo hoa giấy khi nhấn */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ffd700;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" onclick="celebrate()">
+        <div class="heart-icon">❤️</div>
+        <h2>Mẹ Yêu Của Con!</h2>
+        <div class="message" id="msg">
+            Nhấn vào đây để xem điều con muốn nói...
+        </div>
+        <button class="reveal-btn">Mở quà 🎁</button>
+    </div>
+
+    <script>
+        function celebrate() {
+            const msg = document.getElementById('msg');
+            msg.innerHTML = "<b>Chúc mừng ngày 8/3!</b><br><br>Cảm ơn Mẹ vì tất cả những hy sinh và tình yêu bao la Mẹ dành cho con. Con chúc Mẹ mãi trẻ đẹp, hạnh phúc và luôn là 'nóc nhà' quyền lực nhất thế giới! <br><br> 💖 Con yêu Mẹ rất nhiều! 💖";
+            
+            // Tạo hiệu ứng pháo hoa giấy đơn giản
+            for(let i=0; i<50; i++) {
+                createConfetti();
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#ff758c', '#ff7eb3', '#ffd700', '#ffffff', '#00f2fe'];
+            const conf = document.createElement('div');
+            conf.className = 'confetti';
+            conf.style.left = Math.random() * 100 + 'vw';
+            conf.style.top = '-10px';
+            conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            conf.style.borderRadius = '50%';
+            conf.style.zIndex = '10';
+            
+            document.body.appendChild(conf);
+
+            const animation = conf.animate([
+                { transform: `translate3d(0, 0, 0) rotate(0deg)`, opacity: 1 },
+                { transform: `translate3d(${(Math.random()-0.5)*200}px, 100vh, 0) rotate(${Math.random()*360}deg)`, opacity: 0 }
+            ], {
+                duration: Math.random() * 3000 + 2000,
+                easing: 'cubic-bezier(0, .9, .57, 1)'
+            });
+
+            animation.onfinish = () => conf.remove();
+        }
+    </script>
+</body>
+</html>
